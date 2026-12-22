@@ -111,6 +111,12 @@
 
     var target = parseFloat(el.getAttribute("data-count"));
     var dec = numDec(el);
+    /* measure the real final width with webfont already applied */
+    el.textContent = numFinal(el);
+    var finalWidth = el.getBoundingClientRect().width;
+    if (finalWidth) el.style.minWidth = finalWidth + "px";
+    el.textContent = numPrefix(el) + formatNum(0, dec) + numSuffix(el);
+
     var dur = target > 10000 ? 2100 : 1500;
     var startTime = null;
 
@@ -132,12 +138,11 @@
   var nums = $$(".num[data-count]");
   nums.forEach(function (el) {
     if (reduce) { el.textContent = numFinal(el); return; }
-    var w = el.getBoundingClientRect().width;
-    if (w) el.style.minWidth = w + "px";
     el.textContent = numPrefix(el) + formatNum(0, numDec(el)) + numSuffix(el);
   });
 
-  if (!reduce) {
+  function startCounters() {
+    if (reduce) return;
     if ("IntersectionObserver" in window) {
       var numIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -148,6 +153,10 @@
     } else {
       nums.forEach(animateNum);
     }
+  }
+  if (!reduce) {
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(startCounters);
+    else startCounters();
   }
 
   /* =========================================================
@@ -211,6 +220,14 @@
       if (phones && !phones.contains(e.target)) closePhones();
     });
   }
+
+  /* close the mobile menu when clicking outside of it */
+  doc.addEventListener("click", function (e) {
+    if (!nav || !nav.classList.contains("is-open")) return;
+    if (nav.contains(e.target)) return;
+    if (burger && burger.contains(e.target)) return;
+    closeNav();
+  });
 
   /* =========================================================
      6. Sliding pill selector helper
