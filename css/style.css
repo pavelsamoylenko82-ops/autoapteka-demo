@@ -343,8 +343,15 @@ html.js body.is-ready .hero__bg img { transform: scale(1); }
 .hero__veil {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(9,11,14,.62) 0%, rgba(9,11,14,.18) 26%, rgba(9,11,14,.55) 60%, rgba(9,11,14,.97) 100%),
-    linear-gradient(90deg, rgba(9,11,14,.93) 0%, rgba(9,11,14,.7) 38%, rgba(9,11,14,.18) 70%, rgba(9,11,14,.42) 100%);
+    linear-gradient(180deg, rgba(9,11,14,.66) 0%, rgba(9,11,14,.38) 28%, rgba(9,11,14,.72) 60%, rgba(9,11,14,.97) 100%),
+    linear-gradient(90deg, rgba(9,11,14,.94) 0%, rgba(9,11,14,.8) 55%, rgba(9,11,14,.56) 100%);
+}
+@media (min-width: 768px) {
+  .hero__veil {
+    background:
+      linear-gradient(180deg, rgba(9,11,14,.62) 0%, rgba(9,11,14,.16) 26%, rgba(9,11,14,.55) 60%, rgba(9,11,14,.97) 100%),
+      linear-gradient(90deg, rgba(9,11,14,.95) 0%, rgba(9,11,14,.84) 40%, rgba(9,11,14,.46) 68%, rgba(9,11,14,.3) 100%);
+  }
 }
 .hero__lines {
   position: absolute; inset: 0; z-index: 1; pointer-events: none; display: none;
@@ -364,7 +371,7 @@ html.js body.is-ready .hero__bg img { transform: scale(1); }
 }
 @media (min-width: 768px) { .hero__in { padding-top: 86px; padding-bottom: 24px; } }
 @media (min-width: 1025px) { .hero__in { padding-top: 104px; padding-bottom: 28px; } }
-.hero__copy { max-width: 1020px; }
+.hero__copy { max-width: 980px; }
 .hero__tag {
   display: flex; flex-wrap: wrap; align-items: center;
   row-gap: 4px;
@@ -376,7 +383,7 @@ html.js body.is-ready .hero__bg img { transform: scale(1); }
 .hero__h1 {
   margin: 16px 0 18px;
   font-family: var(--font-h); font-weight: 700;
-  font-size: clamp(36px, 6vw, 80px);
+  font-size: clamp(36px, 5.8vw, 78px);
   line-height: 1.01; letter-spacing: -.04em;
   text-wrap: balance;
 }
