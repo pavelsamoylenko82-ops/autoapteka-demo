@@ -138,7 +138,7 @@
       <div class="sec__main">
         <p class="kicker"><span>01</span>Интернет-магазин</p>
         <h2 class="h2" id="shopTitle">Запчасти под конкретный VIN</h2>
-        <p class="sec__lead">43 марки в оригинальных каталогах, Catcar Aftermarket, оригинал и неоригинал США, мотокаталоги. Действующий движок a-a.by остаётся, витрина приводит к нему покупателя с готовым запросом.</p>
+        <p class="sec__lead">43 марки в оригинальных каталогах, Catcar Aftermarket, оригинал и неоригинал США, мотокаталоги. Подберём оригинал или проверенный аналог по VIN-коду - переходите в полный каталог a-a.by или оставьте заявку менеджеру.</p>
       </div>
       <a class="btn btn--outline sec__cta" href="https://www.a-a.by/" target="_blank" rel="noopener">
         Открыть полный каталог a-a.by
@@ -348,13 +348,12 @@
             </div>
             <p class="sum__err" id="sumErr" role="alert" hidden></p>
             <button class="btn btn--primary btn--block" type="submit">Рассчитать смету</button>
-            <p class="note">Демо-режим: при запуске заявка уходит напрямую в Telegram и CRM.</p>
+            <p class="note">Согласуем смету по VIN и перезвоним в течение 15 минут.</p>
           </form>
 
           <div class="sum__done" id="sumDone" hidden>
             <p class="sum__ok">Смета собрана</p>
             <ul class="sum__list" id="sumDoneList"></ul>
-            <p class="note">Демо-режим. При запуске заявка уходит в Telegram и CRM.</p>
             <button class="btn btn--ghost btn--block" type="button" id="sumReset">Заполнить заново</button>
           </div>
         </aside>
@@ -441,10 +440,6 @@
       <div><b>Госстандарт</b><span>оборудование проходит регулярную поверку</span></div>
     </div>
 
-    <details class="concept">
-      <summary>Что улучшено в этом концепте</summary>
-      <p>Объединены разрозненные магазин и СТО в одну витрину, убраны технические ошибки и битые ссылки, сведён единый фирменный стиль без конфликтующих цветов, контакты разделены по направлениям. Добавлены реальные фото, живые счётчики и интерактивный конструктор заявки.</p>
-    </details>
   </div>
 </section>
 
@@ -485,29 +480,8 @@
     </div>
 
     <div class="route rise">
-      <div class="route__map" aria-hidden="true">
-        <svg class="route__art" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <pattern id="rg" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="420" fill="#0E1116"/>
-          <rect width="800" height="420" fill="url(#rg)"/>
-          <path d="M-40 286 C160 250 252 236 360 232 C470 228 560 214 840 168" fill="none" stroke="#222A34" stroke-width="30" stroke-linecap="round"/>
-          <path d="M-40 286 C160 250 252 236 360 232 C470 228 560 214 840 168" fill="none" stroke="#F68600" stroke-width="3" stroke-dasharray="12 10" opacity=".7"/>
-          <path d="M108 -30 L208 210 L186 460" fill="none" stroke="#222A34" stroke-width="18"/>
-          <path d="M566 -30 L504 184 L690 460" fill="none" stroke="#222A34" stroke-width="16"/>
-          <path d="M-20 96 C160 130 340 118 480 80 C620 46 720 60 840 88" fill="none" stroke="#1D252E" stroke-width="12"/>
-          <circle cx="400" cy="210" r="40" fill="none" stroke="#F68600" stroke-opacity=".35" stroke-width="2"/>
-          <circle cx="400" cy="210" r="20" fill="none" stroke="#F68600" stroke-opacity=".55" stroke-width="1.5"/>
-          <circle cx="400" cy="210" r="7" fill="#F68600"/>
-        </svg>
-        <span class="route__tag">Брест · схема</span>
-        <div class="route__pin">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <b id="routeLabel">ул. Янки Купалы, 19А/2</b>
-        </div>
+      <div class="route__map">
+        <iframe class="route__map-frame" id="routeMap" src="https://www.google.com/maps?q=%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AF%D0%BD%D0%BA%D0%B8%20%D0%9A%D1%83%D0%BF%D0%B0%D0%BB%D1%8B%2C%2019%D0%90%2F2&amp;output=embed&amp;hl=ru&amp;z=17" title="Карта Google: Брест, ул. Янки Купалы, 19А/2" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <div class="route__side">
         <p class="kicker kicker--plain">Как добраться</p>
@@ -518,7 +492,6 @@
           <button class="pill" type="button" data-route="shop" aria-pressed="false">Ленинградская, 35</button>
         </div>
         <a class="btn btn--primary btn--block route__go" id="routeLink" href="https://yandex.by/maps/?text=%D0%91%D1%80%D0%B5%D1%81%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%AF%D0%BD%D0%BA%D0%B8%20%D0%9A%D1%83%D0%BF%D0%B0%D0%BB%D1%8B%2C%2019%D0%90%2F2" target="_blank" rel="noopener">Открыть маршрут в Яндекс Картах</a>
-        <p class="note">Ссылка открывает карту в новой вкладке - без тяжёлого iframe и виджетов.</p>
       </div>
     </div>
   </div>
@@ -549,7 +522,6 @@
     </div>
     <div class="ftr__bottom">
       <p>Фото: Pexels - Luke Miller, Iridescentlenz, Mario Amé, cottonbro studio.</p>
-      <p>Демо-концепт</p>
     </div>
   </div>
 </footer>
@@ -594,7 +566,6 @@
         <em class="field__err" aria-live="polite"></em>
       </div>
       <button class="btn btn--primary btn--block btn--lg" type="submit">Подобрать и узнать цену</button>
-      <p class="note">Демо-режим: при запуске заявка уходит напрямую в Telegram и CRM.</p>
     </form>
 
     <form class="lform" id="lfSto" role="tabpanel" aria-labelledby="ltSto" data-lead-form="sto" novalidate hidden>
@@ -627,14 +598,13 @@
         <em class="field__err" aria-live="polite"></em>
       </div>
       <button class="btn btn--primary btn--block btn--lg" type="submit">Записаться на Янки Купалы 19А/2</button>
-      <p class="note">Пн-Пт 09:00-18:00, без обеда. Демо-режим: заявка уходит в Telegram и CRM.</p>
+      <p class="note">Пн-Пт 09:00-18:00, без обеда.</p>
     </form>
 
     <div class="ldone" id="leadDone" hidden>
       <span class="ldone__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>
       <h3 class="ldone__t">Заявка собрана</h3>
       <ul class="ldone__list" id="leadDoneList"></ul>
-      <p class="note">Демо-режим. При запуске заявка уходит в Telegram и CRM.</p>
       <button class="btn btn--outline btn--block" type="button" id="leadReset">Заполнить заново</button>
     </div>
   </div>
@@ -657,7 +627,6 @@
       <p><b>Кому передаём:</b> только сотрудникам ООО «Автоаптека». Третьим лицам данные не продаются и не передаются, кроме случаев, предусмотренных законодательством Республики Беларусь.</p>
       <p><b>Срок хранения:</b> до достижения цели обработки либо до отзыва согласия.</p>
       <p><b>Ваши права:</b> запросить сведения об обработке, потребовать уточнения или удаления данных, отозвать согласие. Обращение направляйте на info@autoapteka.by.</p>
-      <p class="legal__note">Демо-версия страницы. Финальный текст политики и реквизиты согласуются с клиентом до публикации.</p>
     </div>
   </div>
 </div>

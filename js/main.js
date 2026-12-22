@@ -1,5 +1,5 @@
 /* =========================================================
-   Автоаптека Брест - demo interactions (vanilla JS)
+   Автоаптека Брест - site interactions (vanilla JS)
    Scroll motion · counters · curtain reveal · sliding pills
    Glass modals · STO estimate builder · validation
    ========================================================= */
@@ -701,17 +701,19 @@
   });
 
   /* =========================================================
-     14. Route switcher (Yandex Maps link)
+     14. Route switcher (Google Maps embed + Yandex Maps link)
      ========================================================= */
   var routeLink = $("#routeLink");
-  var routeLabel = $("#routeLabel");
+  var routeFrame = $("#routeMap");
   var routes = {
     sto: {
       label: "ул. Янки Купалы, 19А/2",
+      map: "https://www.google.com/maps?q=" + encodeURIComponent("Брест, улица Янки Купалы, 19А/2") + "&output=embed&hl=ru&z=17",
       url: "https://yandex.by/maps/?text=" + encodeURIComponent("Брест, улица Янки Купалы, 19А/2")
     },
     shop: {
       label: "ул. Ленинградская, 35",
+      map: "https://www.google.com/maps?q=" + encodeURIComponent("Брест, улица Ленинградская, 35") + "&output=embed&hl=ru&z=17",
       url: "https://yandex.by/maps/?text=" + encodeURIComponent("Брест, улица Ленинградская, 35")
     }
   };
@@ -721,7 +723,10 @@
     var cfg = routes[key];
     if (!cfg) return;
     if (routeLink) routeLink.href = cfg.url;
-    if (routeLabel) routeLabel.textContent = cfg.label;
+    if (routeFrame) {
+      if (routeFrame.getAttribute("src") !== cfg.map) routeFrame.src = cfg.map;
+      routeFrame.title = "Карта Google: Брест, " + cfg.label;
+    }
   });
 
   /* =========================================================
