@@ -1,5 +1,5 @@
 /* =========================================================
-   Автоаптека Брест — demo interactions (vanilla JS)
+   Автоаптека Брест - demo interactions (vanilla JS)
    Scroll motion · counters · curtain reveal · sliding pills
    Glass modals · STO estimate builder · validation
    ========================================================= */
@@ -17,7 +17,7 @@
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
 
   /* =========================================================
-     1. HERO intro — lines rise from masks, photo zooms out
+     1. HERO intro - lines rise from masks, photo zooms out
      ========================================================= */
   function markReady() { body.classList.add("is-ready"); }
   if (reduce) {
@@ -123,7 +123,7 @@
     function tick(ts) {
       if (!startTime) startTime = ts;
       var p = Math.min(1, (ts - startTime) / dur);
-      var e = 1 - Math.pow(1 - p, 4); /* easeOutQuart — heavy, no bounce */
+      var e = 1 - Math.pow(1 - p, 4); /* easeOutQuart - heavy, no bounce */
       el.textContent = numPrefix(el) + formatNum(target * e, dec) + numSuffix(el);
       if (p < 1) {
         requestAnimationFrame(tick);
@@ -405,7 +405,7 @@
       rows.push(["Запчасти", partsState === "stock" ? "со склада Автоаптеки" : "свои"]);
       rows.push(["VIN", vv || "уточним по телефону"]);
       rows.push(["Телефон", pv]);
-      rows.push(["Смета", "точная — за 15 минут"]);
+      rows.push(["Смета", "точная - за 15 минут"]);
       fillDoneList(sumDoneList, rows);
 
       sumForm.hidden = true;
@@ -432,7 +432,7 @@
   }
 
   /* =========================================================
-     10. Modals — open / close / focus / Esc / overlay
+     10. Modals - open / close / focus / Esc / overlay
      ========================================================= */
   var modalLead = $("#modalLead");
   var modalPrivacy = $("#modalPrivacy");
@@ -563,7 +563,7 @@
     }
     if (input.name === "query") {
       if (!v) return "Укажите VIN или марку авто";
-      if (v.length < 3) return "Минимум 3 символа — VIN или марка";
+      if (v.length < 3) return "Минимум 3 символа - VIN или марка";
       return "";
     }
     if (input.tagName === "SELECT") {
