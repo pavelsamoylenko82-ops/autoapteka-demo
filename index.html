@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоаптека Брест — запчасти и автосервис в одной системе</title>
+<meta name="description" content="Интернет-магазин автозапчастей a-a.by и СТО «АвтоАптека» в Бресте на Янки Купалы, 19А/2. 290 000+ артикулов в наличии, гарантия 2 года или 20 000 км.">
+<link rel="icon" type="image/png" href="./assets/logo/favicon-sto.png">
+<link rel="preload" href="./assets/logo/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/logo/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top" aria-label="Автоаптека Брест">
+      <img class="brand__logo" src="./assets/logo/logo-aa.png" width="200" height="64" alt="Автоаптека">
+      <span class="brand__meta">Брест<span class="brand__dot"></span>Магазин + СТО</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a class="nav__lk" href="#shop">Магазин</a>
+      <a class="nav__lk" href="#sto">СТО</a>
+      <a class="nav__lk" href="#why">Почему вместе</a>
+      <a class="nav__lk" href="#pay">Оплата и доставка</a>
+      <a class="nav__lk" href="#contacts">Контакты</a>
+      <div class="nav__phones">
+        <a class="nav__ph" href="tel:+375295265266"><span>Магазин</span>+375 29 526-52-66</a>
+        <a class="nav__ph" href="tel:+375295552906"><span>СТО</span>+375 29 555-29-06</a>
+      </div>
+      <button class="btn btn--sm nav__cta" type="button" data-modal-open="lead">Оставить заявку</button>
+    </nav>
+
+    <div class="hdr__right">
+      <div class="phones" id="phones">
+        <button class="phones__toggle" type="button" id="phonesToggle" aria-expanded="false" aria-controls="phonesList">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4h3l1.5 3.8-2 1.4a11 11 0 0 0 5.7 5.7l1.4-2L20 14.4v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.2 2 2 0 0 1 6.6 4Z"/></svg>
+          <span class="phones__num">+375 29 526-52-66</span>
+          <svg class="phones__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="phones__list" id="phonesList">
+          <a href="tel:+375295265266"><span>Магазин запчастей</span><b>+375 29 526-52-66</b></a>
+          <a href="tel:+375295552906"><span>СТО «АвтоАптека»</span><b>+375 29 555-29-06</b></a>
+          <a href="tel:225"><span>Единый номер сети СТО</span><b>225</b></a>
+        </div>
+      </div>
+      <button class="btn btn--sm" type="button" data-modal-open="lead">Оставить заявку</button>
+      <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="microtag">
+        <span>Брест</span>
+        <span>В Торговом реестре РБ с 2013 года</span>
+        <span>Рейтинг 4.6 на Яндекс Картах</span>
+      </p>
+      <h1 class="h1">Запчасти и&nbsp;автосервис в&nbsp;Бресте в&nbsp;одной системе</h1>
+      <p class="hero__sub">
+        <b>290 000+</b> артикулов в наличии и собственное СТО на Янки Купалы, 19А/2.
+        Подбираем детали по VIN, ставим в тот же день и даём единую гарантию
+        <b>2 года или 20 000 км</b>.
+      </p>
+      <ul class="stats">
+        <li><b>290 000+</b><span>артикулов в наличии</span></li>
+        <li><b>15 млн+</b><span>под заказ</span></li>
+        <li><b>350+</b><span>брендов</span></li>
+        <li><b>2 года / 20 тыс. км</b><span>гарантия</span></li>
+      </ul>
+    </div>
+
+    <div class="starter" id="starter">
+      <div class="starter__tabs" role="tablist" aria-label="Быстрый старт">
+        <button class="tab is-on" role="tab" id="tabShop" aria-selected="true" aria-controls="paneShop" data-tab="shop" type="button">Подобрать запчасти</button>
+        <button class="tab" role="tab" id="tabSto" aria-selected="false" aria-controls="paneSto" data-tab="sto" type="button">Записаться на СТО</button>
+      </div>
+
+      <!-- Tab 1: shop -->
+      <form class="pane is-on" id="paneShop" role="tabpanel" aria-labelledby="tabShop" data-form="shop" novalidate>
+        <div class="fld">
+          <label for="shopVin">VIN или марка / модель</label>
+          <input id="shopVin" name="vin" type="text" placeholder="Например: WVWZZZ1KZAW123456 или Passat B7" autocomplete="off">
+        </div>
+        <div class="fld">
+          <label for="shopNeed">Что нужно</label>
+          <select id="shopNeed" name="need">
+            <option value="">Выберите категорию</option>
+            <option>Комплект для ТО</option>
+            <option>Тормозная система</option>
+            <option>Моторное масло и фильтры</option>
+            <option>Подвеска</option>
+            <option>Аккумулятор</option>
+            <option>Автохимия и автокосметика</option>
+            <option>Другое (опишет менеджер)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="shopPhone">Телефон</label>
+          <input id="shopPhone" name="phone" type="tel" placeholder="+375 29 000-00-00" autocomplete="tel">
+        </div>
+        <button class="btn btn--block" type="submit">Подобрать и узнать цену</button>
+        <p class="pane__alt">
+          <a class="lnk" href="https://www.a-a.by/" target="_blank" rel="noopener">Открыть каталог a-a.by →</a>
+        </p>
+        <p class="pane__note">Демо-режим: при запуске заявка уходит напрямую в Telegram и CRM.</p>
+      </form>
+
+      <!-- Tab 2: sto -->
+      <form class="pane" id="paneSto" role="tabpanel" aria-labelledby="tabSto" data-form="sto" novalidate>
+        <div class="fld">
+          <label for="stoService">Услуга</label>
+          <select id="stoService" name="service">
+            <option>Бесплатная диагностика подвески</option>
+            <option>Ремонт и заправка автокондиционера</option>
+            <option>Плановое ТО</option>
+            <option>Восстановление после ДТП</option>
+            <option>Проверка по чек-листу</option>
+          </select>
+        </div>
+        <div class="fld fld--2">
+          <div>
+            <label for="stoCar">Марка авто</label>
+            <input id="stoCar" name="car" type="text" placeholder="Volkswagen" autocomplete="off">
+          </div>
+          <div>
+            <label for="stoDay">Удобный день</label>
+            <input id="stoDay" name="day" type="date">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="stoPhone">Телефон</label>
+          <input id="stoPhone" name="phone" type="tel" placeholder="+375 29 000-00-00" autocomplete="tel">
+        </div>
+        <button class="btn btn--block" type="submit">Записаться на Янки Купалы 19А/2</button>
+        <p class="pane__note">Пн–Пт 09:00–18:00, без обеда. Демо-режим: заявка уходит в Telegram и CRM.</p>
+      </form>
+
+      <div class="done" id="doneBox" hidden>
+        <div class="done__ok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+        </div>
+        <p class="done__ttl">Заявка собрана</p>
+        <ul class="done__list" id="doneList"></ul>
+        <p class="done__note">Демо-режим. При запуске заявка уходит напрямую в Telegram и CRM.</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="doneReset">Заполнить заново</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. SHOP ============ -->
+<section class="sec sec--alt" id="shop">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow">Направление 01</p>
+        <h2 class="h2">Интернет-магазин запчастей</h2>
+        <p class="sec__lead">Действующий движок a-a.by с онлайн-каталогами остаётся как есть. Витрина приводит на него покупателя с готовым запросом.</p>
+      </div>
+      <a class="btn btn--outline" href="https://www.a-a.by/" target="_blank" rel="noopener">Открыть полный каталог a-a.by →</a>
+    </div>
+
+    <div class="cats" id="cats">
+      <button class="cat" type="button" data-need="Комплект для ТО">
+        <svg class="cat__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        <span class="cat__ttl">Запчасти для ТО</span>
+        <span class="cat__txt">Фильтры, ремни, свечи, комплекты под конкретный VIN</span>
+        <span class="cat__go">Подобрать →</span>
+      </button>
+      <button class="cat" type="button" data-need="Моторное масло и фильтры">
+        <svg class="cat__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h6l1 5-2 2v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L7 8Z"/><path d="M9 12h4"/></svg>
+        <span class="cat__ttl">Моторные масла</span>
+        <span class="cat__txt">Допуски производителя, оригинал и аналоги</span>
+        <span class="cat__go">Подобрать →</span>
+      </button>
+      <button class="cat" type="button" data-need="Автохимия и автокосметика">
+        <svg class="cat__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="1.5"/><path d="M10 8V5h4v3M17 12h3v4h-3"/></svg>
+        <span class="cat__ttl">Автохимия и автокосметика</span>
+        <span class="cat__txt">Жидкости, очистители, уход за кузовом и салоном</span>
+        <span class="cat__go">Подобрать →</span>
+      </button>
+      <button class="cat" type="button" data-need="Аккумулятор">
+        <svg class="cat__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="1.5"/><path d="M7 8V6h3v2M14 8V6h3v2M7 12v2M17 12v2"/></svg>
+        <span class="cat__ttl">Аккумуляторы</span>
+        <span class="cat__txt">Подбор по току и габаритам, установка на СТО</span>
+        <span class="cat__go">Подобрать →</span>
+      </button>
+    </div>
+
+    <div class="catalogs">
+      <div class="catalogs__head">
+        <h3 class="h3">5 веток подбора каталогов</h3>
+        <p class="catalogs__meta"><b>43</b> автомарки · <b>9</b> мотобрендов · катера и лодочные моторы</p>
+      </div>
+      <ol class="catlist">
+        <li><span class="catlist__n">01</span><b>Оригинальные каталоги</b><span>Деталь по VIN с заводским номером</span></li>
+        <li><span class="catlist__n">02</span><b>Catcar Aftermarket</b><span>Неоригинальные каталоги автозапчастей</span></li>
+        <li><span class="catlist__n">03</span><b>Оригинал США</b><span>Американские модели и редкости</span></li>
+        <li><span class="catlist__n">04</span><b>Неоригинал США</b><span>Аналоги по американскому рынку</span></li>
+        <li><span class="catlist__n">05</span><b>Мотокаталоги</b><span>Мототехника, катера, лодочные моторы</span></li>
+      </ol>
+      <div class="brands" aria-label="Бренды мотокаталогов">
+        <img src="./assets/shop/brand-can-am.png" alt="Can-Am" loading="lazy">
+        <img src="./assets/shop/brand-honda.png" alt="Honda" loading="lazy">
+        <img src="./assets/shop/brand-husaberg.png" alt="Husaberg" loading="lazy">
+        <img src="./assets/shop/brand-kawasaki.png" alt="Kawasaki" loading="lazy">
+        <img src="./assets/shop/brand-kymco.png" alt="Kymco" loading="lazy">
+        <img src="./assets/shop/brand-polaris.png" alt="Polaris" loading="lazy">
+        <img src="./assets/shop/brand-suzuki.png" alt="Suzuki" loading="lazy">
+        <img src="./assets/shop/brand-victory.png" alt="Victory" loading="lazy">
+        <img src="./assets/shop/brand-yamaha.png" alt="Yamaha" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. STO ============ -->
+<section class="sec" id="sto">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow">Направление 02</p>
+        <h2 class="h2">Автосервис «АвтоАптека»</h2>
+        <p class="sec__lead">Работы по нормативам производителя на ул. Янки Купалы, 19А/2. Сеть независимых гарантийных СТО: 114 сервисов в 48 городах, единый номер 225.</p>
+      </div>
+      <a class="btn btn--outline" href="tel:225">Единый номер сети: 225</a>
+    </div>
+
+    <div class="sto__grid">
+      <div class="builder">
+        <p class="builder__ttl">Соберите смету: отметьте работы</p>
+        <div class="opts" id="opts">
+          <label class="opt">
+            <input type="checkbox" name="work" value="Бесплатная диагностика подвески" data-free="1">
+            <span class="opt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+            <span class="opt__body"><b>Бесплатная диагностика подвески</b><span>Осмотр на подъёмнике, заключение мастера</span></span>
+            <span class="badge badge--free">0 BYN</span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" name="work" value="Ремонт и заправка автокондиционера">
+            <span class="opt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+            <span class="opt__body"><b>Ремонт и заправка автокондиционера</b><span>Поиск утечки, вакуумирование, заправка</span></span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" name="work" value="Ремонт после ДТП">
+            <span class="opt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+            <span class="opt__body"><b>Ремонт после ДТП</b><span>Геометрия, кузовные узлы, подвеска</span></span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" name="work" value="Плановое ТО с запчастями со склада">
+            <span class="opt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+            <span class="opt__body"><b>Плановое ТО с запчастями со склада</b><span>Расходники подбираем под ваш VIN</span></span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" name="work" value="Комплексная проверка по чек-листу">
+            <span class="opt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+            <span class="opt__body"><b>Комплексная проверка по чек-листу</b><span>Перед покупкой авто или дальней поездкой</span></span>
+          </label>
+        </div>
+
+        <div class="parts">
+          <p class="parts__ttl">Запчасти</p>
+          <div class="seg" role="radiogroup" aria-label="Источник запчастей">
+            <label class="seg__b"><input type="radio" name="parts" value="stock" checked><span>Со склада Автоаптеки</span></label>
+            <label class="seg__b"><input type="radio" name="parts" value="own"><span>Свои</span></label>
+          </div>
+          <p class="warranty" id="warranty">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Активируется единая гарантия 2 года или 20 000 км на деталь + работу</span>
+          </p>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <p class="summary__ttl">Сводка заявки</p>
+        <ul class="summary__list" id="sumList">
+          <li class="summary__empty" id="sumEmpty">Работы пока не выбраны</li>
+        </ul>
+        <div class="summary__rows">
+          <div><span>Диагностика</span><b id="sumFree">0 BYN</b></div>
+          <div><span>Запчасти</span><b id="sumParts">со склада</b></div>
+          <div><span>Смета</span><b id="sumEta">15 минут</b></div>
+        </div>
+        <form class="summary__form" id="estimateForm" novalidate>
+          <div class="fld">
+            <label for="estVin">VIN для расчёта сметы</label>
+            <input id="estVin" name="vin" type="text" placeholder="17 символов" maxlength="17" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label for="estPhone">Телефон</label>
+            <input id="estPhone" name="phone" type="tel" placeholder="+375 29 000-00-00" autocomplete="tel">
+          </div>
+          <button class="btn btn--block" type="submit">Рассчитать смету</button>
+          <p class="pane__note">Точная смета по VIN и нормативам производителя за 15 минут. Демо-режим.</p>
+        </form>
+      </aside>
+    </div>
+
+    <div class="frame">
+      <div class="frame__bar">
+        <span class="frame__dot"></span>
+        <p>Реальные фото бокса на Янки Купалы 19А/2 и склада добавим при запуске</p>
+      </div>
+      <div class="frame__body">
+        <div class="frame__grid" aria-hidden="true"></div>
+        <ul class="frame__specs">
+          <li><b>114</b><span>СТО в сети</span></li>
+          <li><b>48</b><span>городов</span></li>
+          <li><b>225</b><span>единый номер</span></li>
+          <li><b>2 года</b><span>гарантия на деталь</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SYNERGY (dark) ============ -->
+<section class="syn" id="why">
+  <div class="syn__bg" aria-hidden="true">
+    <img src="./assets/sto/sto-bg-app.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap syn__in">
+    <p class="eyebrow eyebrow--inv">Синергия направлений</p>
+    <h2 class="h2 h2--inv">Почему магазин и СТО в одном месте выгоднее</h2>
+    <div class="steps">
+      <article class="step">
+        <p class="step__n">01</p>
+        <h3 class="step__ttl">Один адрес на Янки Купалы, 19А/2</h3>
+        <p class="step__txt">Пункт самовывоза запчастей и боксы СТО находятся по одному адресу. Не нужно ездить по городу с пакетами и ждать доставку.</p>
+      </article>
+      <article class="step">
+        <p class="step__n">02</p>
+        <h3 class="step__ttl">Без споров по гарантии</h3>
+        <p class="step__txt">Когда деталь куплена у нас и установлена у нас, за результат отвечает одна компания: гарантия 2 года или 20 000 км.</p>
+      </article>
+      <article class="step">
+        <p class="step__n">03</p>
+        <h3 class="step__ttl">Прозрачные сроки</h3>
+        <p class="step__txt">290 000+ позиций уже в наличии, редкие детали везём из базы 15 000 000+ артикулов под заказ, включая авто из США и мототехнику.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. TRUST ============ -->
+<section class="sec sec--alt" id="trust">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow">Факты вместо обещаний</p>
+        <h2 class="h2">Кто отвечает за работу</h2>
+      </div>
+    </div>
+    <div class="facts">
+      <article class="fact">
+        <b class="fact__num">4.6</b>
+        <span class="fact__lbl">рейтинг на Яндекс Картах</span>
+        <span class="fact__sub">47 отзывов, данные площадки на момент сбора</span>
+      </article>
+      <article class="fact">
+        <b class="fact__num">13 лет</b>
+        <span class="fact__lbl">в Торговом реестре РБ</span>
+        <span class="fact__sub">ООО «Автоаптека», регистрация 06.06.2013</span>
+      </article>
+      <article class="fact">
+        <b class="fact__num">УНП 290724157</b>
+        <span class="fact__lbl">официальное юрлицо</span>
+        <span class="fact__sub">Все документы и оплата идут на одну компанию</span>
+      </article>
+      <article class="fact fact--logo">
+        <img src="./assets/logo/logo-sto-euro.png" alt="Евроавтосервис" width="185" height="58" loading="lazy">
+        <span class="fact__lbl">партнёрство в сети СТО</span>
+        <span class="fact__sub">114 сервисов в 48 городах, плюс комната ожидания на Янки Купалы</span>
+      </article>
+    </div>
+    <details class="concept">
+      <summary>Что улучшено в этом концепте</summary>
+      <p>Объединены разрозненные магазин и СТО в одну витрину, убраны технические ошибки и битые ссылки, сведён единый фирменный стиль без конфликтующих цветов, контакты разделены по направлениям.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 6. PAY & DELIVERY ============ -->
+<section class="sec" id="pay">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow">Логистика</p>
+        <h2 class="h2">Оплата и доставка</h2>
+        <p class="sec__lead">Оплата наличными и безналом, доставка по Бресту и всей Беларуси, четыре точки самовывоза.</p>
+      </div>
+    </div>
+
+    <div class="pay__grid">
+      <div class="pay__col">
+        <h3 class="h3">Самовывоз в Бресте</h3>
+        <ul class="pvz">
+          <li><span>Восток</span><b>ул. Ленинградская, 35</b></li>
+          <li><span>Центр</span><b>ул. Халтурина, 2/1</b></li>
+          <li><span>ЮГ</span><b>ул. Рокоссовского, 3</b></li>
+          <li class="pvz__hi"><span>Дубровка</span><b>ул. Лейтенанта Рябцева, 108К</b></li>
+          <li class="pvz__hi"><span>СТО + самовывоз</span><b>ул. Янки Купалы, 19А/2</b></li>
+        </ul>
+      </div>
+
+      <div class="pay__col">
+        <h3 class="h3">Доставка</h3>
+        <ul class="dlist">
+          <li><b>Курьер EMS</b><span>Беларусь и за границу, домой или в офис. Есть калькулятор срока и стоимости</span></li>
+          <li><b>Курьер по Бресту</b><span>В пределах города, расчёт с курьером наличными</span></li>
+          <li><b>Самовывоз</b><span>Лично или через доверенное лицо в офисе регистрации</span></li>
+        </ul>
+      </div>
+
+      <div class="paycard">
+        <p class="paycard__ttl">Оплата</p>
+        <ul class="paycard__list">
+          <li>Наличными курьеру или в магазине</li>
+          <li>Безналичный расчёт</li>
+          <li>КартаFUN</li>
+        </ul>
+        <div class="paycard__img">
+          <img src="./assets/shop/payment-kartafun.png" alt="Карта FUN" width="1120" height="704" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CONTACTS ============ -->
+<section class="sec sec--alt" id="contacts">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow">Две точки — два номера</p>
+        <h2 class="h2">Контакты</h2>
+      </div>
+    </div>
+
+    <div class="cc">
+      <article class="ccard">
+        <p class="ccard__tag">Магазин автозапчастей</p>
+        <h3 class="ccard__ttl">a-a.by</h3>
+        <dl class="ccard__dl">
+          <div><dt>Адрес</dt><dd>ул. Ленинградская, 35<br><small>+ пункт самовывоза ул. Янки Купалы, 19А/2</small></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+375295265266">+375 29 526-52-66</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:info@autoapteka.by">info@autoapteka.by</a></dd></div>
+          <div><dt>График</dt><dd>Пн–Пт 09:00–19:00<br>Сб 09:00–15:00, Вс — выходной</dd></div>
+        </dl>
+        <a class="btn btn--block" href="https://www.a-a.by/" target="_blank" rel="noopener">Перейти в каталог a-a.by</a>
+      </article>
+
+      <article class="ccard ccard--sto">
+        <p class="ccard__tag">Автосервис / СТО</p>
+        <h3 class="ccard__ttl">«АвтоАптека»</h3>
+        <dl class="ccard__dl">
+          <div><dt>Адрес</dt><dd>ул. Янки Купалы, 19А/2<br><small>Брест, въезд со стороны двора</small></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+375295552906">+375 29 555-29-06</a></dd></div>
+          <div><dt>Короткий номер</dt><dd><a href="tel:225">225</a> — единый номер сети СТО</dd></div>
+          <div><dt>График</dt><dd>Пн–Пт 09:00–18:00, без обеда<br>Сб–Вс — выходной</dd></div>
+        </dl>
+        <button class="btn btn--block" type="button" data-modal-open="sto">Записаться на диагностику</button>
+      </article>
+    </div>
+
+    <div class="route">
+      <div class="route__map">
+        <div class="route__grid" aria-hidden="true"></div>
+        <div class="route__pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="routeLabel">ул. Янки Купалы, 19А/2</span>
+        </div>
+      </div>
+      <div class="route__side">
+        <p class="route__ttl">Построить маршрут</p>
+        <div class="seg seg--2" role="radiogroup" aria-label="Выберите адрес">
+          <label class="seg__b"><input type="radio" name="route" value="sto" checked><span>Янки Купалы, 19А/2</span></label>
+          <label class="seg__b"><input type="radio" name="route" value="shop"><span>Ленинградская, 35</span></label>
+        </div>
+        <a class="btn btn--outline btn--block" id="routeLink" href="https://yandex.by/maps/?text=Брест%2C%20улица%20Янки%20Купалы%2C%2019А" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        <p class="route__note">Ссылка открывает карту в новой вкладке, чтобы не грузить iframe и виджеты на странице.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <img src="./assets/logo/logo-aa-footer.png" width="232" height="89" alt="Автоаптека" loading="lazy">
+      <p>Запчасти и автосервис в Бресте с 2013 года.</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Навигация в подвале">
+      <a href="#shop">Магазин</a>
+      <a href="#sto">СТО</a>
+      <a href="#why">Почему вместе</a>
+      <a href="#pay">Оплата и доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="ftr__legal">
+      <p>ООО «Автоаптека», УНП 290724157. Дата регистрации в Торговом реестре РБ: 06.06.2013.</p>
+      <button class="lnk lnk--inv" type="button" data-modal-open="privacy">Политика обработки персональных данных</button>
+      <p class="ftr__copy">© 2012–2026 Компания «Автоаптека»</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL: lead ============ -->
+<div class="modal" id="modalLead" role="dialog" aria-modal="true" aria-labelledby="modalLeadTtl" hidden>
+  <div class="modal__ov" data-modal-close></div>
+  <div class="modal__box">
+    <button class="modal__x" type="button" aria-label="Закрыть" data-modal-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="eyebrow">Заявка</p>
+    <h2 class="h3" id="modalLeadTtl">Куда направить запрос</h2>
+    <div class="seg seg--2 modal__seg" role="radiogroup" aria-label="Направление">
+      <label class="seg__b"><input type="radio" name="leadDir" value="shop" checked><span>Магазин</span></label>
+      <label class="seg__b"><input type="radio" name="leadDir" value="sto"><span>СТО</span></label>
+    </div>
+    <form id="leadForm" novalidate>
+      <div class="fld">
+        <label for="leadName">Имя</label>
+        <input id="leadName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+      </div>
+      <div class="fld">
+        <label for="leadPhone">Телефон</label>
+        <input id="leadPhone" name="phone" type="tel" placeholder="+375 29 000-00-00" autocomplete="tel">
+      </div>
+      <div class="fld">
+        <label for="leadComment">Комментарий</label>
+        <textarea id="leadComment" name="comment" rows="3" placeholder="VIN, модель авто или что нужно"></textarea>
+      </div>
+      <button class="btn btn--block" type="submit">Отправить заявку</button>
+      <p class="pane__note">Демо-режим: при запуске заявка уходит напрямую в Telegram и CRM.</p>
+    </form>
+    <div class="done done--modal" id="leadDone" hidden>
+      <div class="done__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div>
+      <p class="done__ttl">Заявка собрана</p>
+      <ul class="done__list" id="leadDoneList"></ul>
+      <p class="done__note">Демо-режим. При запуске заявка уходит в Telegram и CRM.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: privacy ============ -->
+<div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivTtl" hidden>
+  <div class="modal__ov" data-modal-close></div>
+  <div class="modal__box modal__box--wide">
+    <button class="modal__x" type="button" aria-label="Закрыть" data-modal-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="eyebrow">Правовая информация</p>
+    <h2 class="h3" id="modalPrivTtl">Политика обработки персональных данных</h2>
+    <div class="legal">
+      <p><b>Оператор:</b> ООО «Автоаптека», УНП 290724157, Республика Беларусь, г. Брест, ул. Ленинградская, 35.</p>
+      <p><b>Основание:</b> обработка ведётся в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+      <p><b>Какие данные собираем:</b> имя, номер телефона, VIN или данные об автомобиле, комментарий к заявке. Данные передаются пользователем добровольно через формы на сайте.</p>
+      <p><b>Зачем:</b> чтобы подобрать запчасть, рассчитать смету, записать на сервис и связаться по заявке.</p>
+      <p><b>Кому передаём:</b> только сотрудникам ООО «Автоаптека». Третьим лицам данные не продаются и не передаются, за исключением случаев, прямо предусмотренных законодательством Республики Беларусь.</p>
+      <p><b>Срок хранения:</b> до достижения цели обработки либо до отзыва согласия.</p>
+      <p><b>Ваши права:</b> запросить сведения об обработке, потребовать уточнения или удаления данных, отозвать согласие. Обращение направляйте на info@autoapteka.by.</p>
+      <p class="legal__note">Демо-версия страницы. Финальный текст политики и реквизиты согласуются с клиентом до публикации.</p>
+    </div>
+  </div>
+</div>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

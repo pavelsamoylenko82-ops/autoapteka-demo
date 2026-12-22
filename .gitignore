@@ -1,0 +1,10 @@
+# Только чистый сайт уходит в публичный репозиторий
+research/
+_raw/
+assets_manifest.json
+_tmp/
+*.py
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
